@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para Marcela ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* BOTÓN */
+#boton{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f81;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+#boton:hover{ transform:scale(1.1); }
+
+/* CONTENEDOR ROSADO */
+#contenedorCartas{
+    position:relative;
+    width:380px;
+    height:500px;
+    display:none;
+    background: rgba(255,255,255,0.15);
+    border-radius:30px;
+    padding:30px;
+    box-sizing:border-box;
+    overflow:hidden;
+}
+
+/* CARTAS */
+.carta{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:100%;
+    height:100%;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    box-sizing:border-box;
+    transform:translate(-50%, -50%);
+    transition:transform 0.5s ease;
+
+    /* 🔥 Esto permite bajar el contador */
+    display:flex;
+    flex-direction:column;
+}
+
+.carta h2{
+    color:#ff4f81;
+}
+
+/* CONTADOR ABAJO EN TODAS */
+.contador{
+    margin-top:auto;
+    padding-bottom:8px;
+    font-weight:bold;
+    color:#ff4f81;
+}
+
+/* CORAZONES */
+.heart{
+    position:absolute;
+    color:#ff4f81;
+    font-size:20px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer{
+    0%{ transform:translateY(-100px); opacity:1;}
+    100%{ transform:translateY(600px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<button id="boton">💌 Apreta aquí 💌</button>
+
+<div id="contenedorCartas">
+
+    <div class="carta" id="carta1">
+        <h2>Para mi niña chuiquita  ❤️</h2>
+        <p>
+      <p>
+Sabes qué se celebra hoy…<br><br>
+Sí, exacto: el Día del Amor y la Amistad ❤️<br><br>
+Y hoy quiero decirte que, desde el día en que decidiste ser mi amiga, mi novia, mi todo… he sido el hombre más feliz del mundo 🥹✨
+</p>
+        </p>
+        <p>Desliza a la izquierda 👉</p>
+        <div class="contador"></div>
+    </div>
+
+    <div class="carta" id="carta2">
+        <h2>Mi niña hermosa 💕</h2>
+        <p>
+
+<p>
+Solo quiero decirte gracias.<br><br>
+
+Gracias por todo, gracias por hacerme el hombre más feliz del mundo ❤️<br><br>
+
+Sabes que te amo muchísimo, muchísimo 😘<br><br>
+
+Y recuerda algo muy importante: nunca, nunca me rendiré por ti.<br>
+Siempre voy a luchar por eso tan lindo que me has dado,<br>
+porque es lo más valioso para mí ✨💞<br><br>
+
+Te amo mucho 💕<br>
+Muak 😘💋
+</p>
+</p>
+        </p>
+        <div class="contador"></div>
+    </div>
+
+</div>
+
+<script>
+const boton = document.getElementById("boton");
+const contenedor = document.getElementById("contenedorCartas");
+const carta1 = document.getElementById("carta1");
+const carta2 = document.getElementById("carta2");
+const contadores = document.querySelectorAll(".contador");
+
+boton.addEventListener("click", ()=>{
+    boton.style.display="none";
+    contenedor.style.display="block";
+});
+
+/* Posición inicial */
+carta2.style.transform="translate(100%, -50%)";
+
+/* DESLIZAR */
+let startX = 0;
+
+contenedor.addEventListener("touchstart", e=>{
+    startX = e.touches[0].clientX;
+});
+contenedor.addEventListener("touchend", e=>{
+    let endX = e.changedTouches[0].clientX;
+    if(startX - endX > 50){
+        carta1.style.transform="translate(-150%, -50%)";
+        carta2.style.transform="translate(-50%, -50%)";
+    }
+});
+
+contenedor.addEventListener("mousedown", e=>{
+    startX = e.clientX;
+});
+contenedor.addEventListener("mouseup", e=>{
+    let endX = e.clientX;
+    if(startX - endX > 50){
+        carta1.style.transform="translate(-150%, -50%)";
+        carta2.style.transform="translate(-50%, -50%)";
+    }
+});
+
+/* CONTADOR EN TODAS LAS CARTAS */
+function actualizarContador(){
+    const fechaInicio = new Date("2026-01-27T00:00:00");
+    const ahora = new Date();
+    const diferencia = ahora - fechaInicio;
+
+    const dias = Math.floor(diferencia / (1000*60*60*24));
+    const horas = Math.floor((diferencia/(1000*60*60))%24);
+    const minutos = Math.floor((diferencia/(1000*60))%60);
+    const segundos = Math.floor((diferencia/1000)%60);
+
+    contadores.forEach(contador=>{
+        contador.innerHTML =
+        "💖 Llevo enamorado de ti:<br>" +
+        dias+" días, "+
+        horas+" horas, "+
+        minutos+" minutos y "+
+        segundos+" segundos 💖";
+    });
+}
+
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+/* CORAZONES */
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left = Math.random()*100+"%";
+    heart.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+}
+
+</script>
+<audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
